@@ -37,22 +37,22 @@ Future function
 ในขั้นแรก หลังจาก clone git มาไว้บนเครื่องแล้ว ให้เข้าไปที่ directory wD
 จากนั้นทำตามขั้นตอนต่างๆ ดังนี้
 1. สร้าง docker image โดยใช้ Dockerfile ด้วยคำสั่ง
-"sudo docker build -t bmrserver:latest ."
+`"sudo docker build -t bmrserver:latest ."`
 
 2) ทดสอบว่า image ใช้งานได้หรือไม่
-"sudo docker run --rm -it -v $(pwd):/wD bmrserver blastn -h"
+`"sudo docker run --rm -it -v $(pwd):/wD bmrserver blastn -h"`
 จะมี help ของ blastn แสดงขึ้นมาที่หน้าจอ
  
 3) สร้าง blast sequences database 
 	3.1) นำ sequence file ในรูปแบบ fasta (RotaVDB) ใส่ไว้ใน wD/BLASTDB
 	3.2) สร้าง BLAST database ด้วยคำสั่ง
-"sudo docker run --rm -it -v $(pwd):/wD bmrserver bash -c' cd /wD/BLASTDB;maskeblastdb -dbtype nucl -parse_seqids -in RotaVDB ' "
+`"sudo docker run --rm -it -v $(pwd):/wD bmrserver bash -c' cd /wD/BLASTDB;maskeblastdb -dbtype nucl -parse_seqids -in RotaVDB ' "`
 	3.3) ทดสอบ BLAST database ด้วยคำสั่ง
-"sudo docker run --rm -it -v $(pwd):/wD bmrserver blastdbcmd -db BLASTDB/RotaVDB -entry AF309419.1" 
+`"sudo docker run --rm -it -v $(pwd):/wD bmrserver blastdbcmd -db BLASTDB/RotaVDB -entry AF309419.1" `
 	หาก Database ใช้งานได้ จะปรากฎ sequence ของ "AF309419.1 Human rotavirus KGJ2000" บนหน้าจอ
 
 4) รัน server สำหรับใช้สร้าง world map plot ด้วยคำสั่ง 
-sudo docker run --rm -it -v $(pwd):/wD -p 8080:8080 bmrserver python3 /wD/serverE2.py > /dev/null 2> /dev/null
+`sudo docker run --rm -it -v $(pwd):/wD -p 8080:8080 bmrserver python3 /wD/serverE2.py > /dev/null 2> /dev/null`
 
 
 
